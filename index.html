@@ -60,7 +60,7 @@ h3{font-size:1.15rem;margin:26px 0 8px}
 .callout.warn{background:var(--warn-soft);border-color:transparent}
 .callout.stop{background:var(--stop-soft);border-color:transparent}
 .callout p{margin:.3em 0}
-.callout strong:first-child{display:block;margin-bottom:2px}
+.callout>strong:first-child{display:block;margin-bottom:2px}
 .tracks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
 @media (max-width:640px){.tracks{grid-template-columns:1fr}}
 .track{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
@@ -101,6 +101,50 @@ details p{margin:.6em 0 .2em}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}
 footer{margin:56px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 code{background:var(--code);padding:1px 6px;border-radius:5px;font-size:.92em}
+/* Responsive layout:
+   phones (<760px): one column, as before; tablets (760-1199px): one wider column;
+   laptops (1200-1499px): sticky contents on the left + content;
+   wide screens (1500px+): contents left, content centre, quick links (downloads, templates, official pages) right.
+   Running text keeps a readable line length; tables, cards, diagrams and templates use the full width. */
+.rail{display:none}
+pre[id]{scroll-margin-top:70px}
+img,iframe,video{max-width:100%}
+@media (max-width:759px){
+  body{font-size:16px}
+  .tpl header{flex-wrap:wrap;gap:6px}
+  th,td{padding:8px 9px}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media (min-width:760px) and (max-width:1199px){
+  .wrap{max-width:980px;padding:0 28px}
+  .stats{grid-template-columns:repeat(4,1fr)}
+}
+@media (min-width:1200px){
+  .wrap{max-width:1360px;padding:0 32px}
+  main.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);column-gap:56px;align-items:start}
+  main.wrap>*{grid-column:2}
+  main.wrap>nav.toc{grid-column:1;grid-row:1/span 999;position:sticky;top:16px;margin:40px 0 0;
+    max-height:calc(100vh - 32px);overflow:auto}
+  nav.toc ol{columns:1}
+  nav.toc li{margin:4px 0;line-height:1.35}
+  nav.toc a{text-decoration:none;color:var(--muted);display:block;padding:3px 8px;border-left:3px solid transparent;border-radius:0 6px 6px 0}
+  nav.toc a:hover{color:var(--ink)}
+  nav.toc a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft)}
+  main.wrap>p,main.wrap>ul,main.wrap>ol,main.wrap>h2,main.wrap>h3,.hero .lede,.hero .meta{max-width:82ch}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .stat b{font-size:1.7rem}
+}
+@media (min-width:1500px){
+  .wrap{max-width:1680px}
+  main.wrap{grid-template-columns:250px minmax(0,1fr) 280px;column-gap:44px}
+  main.wrap>aside.rail{display:block;grid-column:3;grid-row:1/span 999;position:sticky;top:16px;align-self:start;
+    margin:40px 0 0;max-height:calc(100vh - 32px);overflow:auto}
+  .railbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:.9rem}
+  .railbox strong{display:block;margin:0 0 6px}
+  .railbox a{display:block;padding:4px 0;line-height:1.35;text-decoration:none}
+  .railbox a:hover{text-decoration:underline}
+  .railsub{display:block;margin:8px 0 2px;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -183,6 +227,39 @@ code{background:var(--code);padding:1px 6px;border-radius:5px;font-size:.92em}
     <li><a href="#test-route">The alternative: IELTS, PTE and other SELTs</a></li>
   </ol>
 </nav>
+
+<aside class="rail" aria-label="Quick links">
+  <div class="railbox">
+    <strong>Official pages</strong>
+    <a href="https://onlineservices.annauniv.edu/pdf/ECCTIS.pdf" rel="noopener">Anna University ECCTIS procedure (PDF)</a>
+    <a href="https://onlineservices.annauniv.edu/" rel="noopener">Anna University SOS portal</a>
+    <a href="https://qls.ecctis.com/english-qualification-comparison" rel="noopener">Ecctis: English comparison</a>
+    <a href="https://www.gov.uk/skilled-worker-visa/knowledge-of-english" rel="noopener">GOV.UK: knowledge of English</a>
+  </div>
+  <div class="railbox">
+    <strong>Download sample letters (Word)</strong>
+    <a href="samples/Sample_1_Request_Letter_CoE_ECCTIS_Verification.docx" download>&#8595; 1. Request letter to the CoE</a>
+    <a href="samples/Sample_2_Authorisation_Letter_Representative.docx" download>&#8595; 2. Authorisation letter</a>
+    <a href="samples/Sample_3_Transcript_Handover_to_Representative.docx" download>&#8595; 3. Transcript handover letter</a>
+  </div>
+  <div class="railbox">
+    <strong>Copy a template</strong>
+    <span class="railsub">Ecctis portal messages</span>
+    <a href="#tpl-ec1">University delay, keep open</a>
+    <a href="#tpl-ec2">The university has replied</a>
+    <span class="railsub">Follow-up emails to the university</span>
+    <a href="#tpl-fu1">1. Status not moving</a>
+    <a href="#tpl-fu2">2. Urgent: Ecctis deadline</a>
+    <a href="#tpl-fu3">3. Pack submitted, please reply</a>
+    <span class="railsub">Letters</span>
+    <a href="#tpl-request">Request letter</a>
+    <a href="#tpl-auth">Authorisation letter</a>
+    <a href="#tpl-handover">Transcript handover</a>
+  </div>
+  <div class="railbox">
+    <a href="#video">&#9654; Watch the video walkthrough</a>
+  </div>
+</aside>
 
 <h2 id="why">1. Why Ecctis, and what you get</h2>
 <p>From 8 January 2026 the Skilled Worker English requirement is <strong>CEFR B2</strong>. One way to meet it, instead of taking IELTS, is a degree that was taught in English. For a degree from outside the UK, the Home Office wants Ecctis (the UK national agency, formerly UK NARIC) to confirm two things: that the degree is equivalent to a UK bachelor's degree, and that it was taught in English.</p>
@@ -344,13 +421,13 @@ Application number: [Ecctis no.]</pre>
   <li><strong>Copy 1</strong> addressed to your representative in Chennai, so they have it for the ECCTIS pack.</li>
   <li><strong>Copy 2</strong> posted to your home address in India, as your own record and a spare for future verifications.</li>
 </ul>
-<p>Waiting for the post adds days. When printing was nearly done, my representative asked at the CoE counter whether he could collect copy 1 in person instead. The CoE said yes, but asked for <strong>an email plus a signed letter</strong> first. What I did:</p>
+<p>Waiting for the post adds days. When printing was nearly done, my representative asked at the CoE counter whether they could collect copy 1 in person instead. The CoE said yes, but asked for <strong>an email plus a signed letter</strong> first. What I did:</p>
 <ol>
   <li>Emailed <code>coe@annauniv.edu</code> and <code>ausos@ots.annauniv.edu</code> (Cc my representative): register number, SOS applicant and application numbers in the subject; asked them to hand copy 1 to my representative and post copy 2 as originally applied; said I would not claim a refund of the postal charge for copy 1.</li>
   <li>Attached the signed letter (<a href="samples/Sample_3_Transcript_Handover_to_Representative.docx" download>Sample 3</a>), a copy of my passport bio page, and the SOS payment acknowledgement.</li>
-  <li>My representative carried a printed copy of the same letter, the <a href="samples/Sample_2_Authorisation_Letter_Representative.docx" download>authorisation letter</a> and his original ID proof.</li>
+  <li>My representative carried a printed copy of the same letter, the <a href="samples/Sample_2_Authorisation_Letter_Representative.docx" download>authorisation letter</a> and their original ID proof.</li>
 </ol>
-<p>He then submitted the ECCTIS pack on the same visit. In the end the CoE office printed the attested transcript itself and attached it to my request, which saved even more time.</p>
+<p>They then submitted the ECCTIS pack on the same visit. In the end the CoE office printed the attested transcript itself and attached it to my request, which saved even more time.</p>
 
 <h2 id="timeline">8. My actual timeline (2026)</h2>
 <div class="callout warn">
@@ -724,6 +801,19 @@ document.querySelectorAll('button.copy').forEach(function (b) {
     }
   });
 });
+// highlight the section being read in the contents sidebar
+(function () {
+  var links = {};
+  document.querySelectorAll('nav.toc a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var heads = Object.keys(links).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  if (!('IntersectionObserver' in window) || !heads.length) return;
+  var current = null;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) current = e.target.id; });
+    Object.keys(links).forEach(function (id) { links[id].classList.toggle('active', id === current); });
+  }, { rootMargin: '0px 0px -70% 0px' });
+  heads.forEach(function (h) { io.observe(h); });
+})();
 </script>
 </body>
 </html>
