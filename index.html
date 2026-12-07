@@ -109,7 +109,8 @@ code{background:var(--code);padding:1px 6px;border-radius:5px;font-size:.92em}
    phones (<760px): one column, as before; tablets (760-1199px): one wider column;
    laptops (1200-1499px): sticky contents on the left + content;
    wide screens (1500px+): contents left, content centre, quick links (downloads, templates, official pages) right.
-   Running text keeps a readable line length; tables, cards, diagrams and templates use the full width. */
+   Text, tables, cards, callouts and templates all share the centre column's width (no separate text cap),
+   so edges line up; the column itself stays under ~1000px, which keeps lines readable. */
 .rail{display:none}
 pre[id]{scroll-margin-top:70px}
 img,iframe,video{max-width:100%}
@@ -134,8 +135,6 @@ img,iframe,video{max-width:100%}
   nav.toc a{text-decoration:none;color:var(--muted);display:block;padding:3px 8px;border-left:3px solid transparent;border-radius:0 6px 6px 0}
   nav.toc a:hover{color:var(--ink)}
   nav.toc a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft)}
-  main.wrap>p,main.wrap>ul,main.wrap>ol,main.wrap>h2,main.wrap>h3,.hero .lede,.hero .meta{max-width:82ch}
-  main.wrap>p.tnote{max-width:none}
   .stats{grid-template-columns:repeat(4,1fr)}
   .stat b{font-size:1.7rem}
 }
