@@ -85,6 +85,9 @@ th{font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mu
 tr:last-child td{border-bottom:0}
 td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
 .tablewrap{overflow-x:auto}
+table.sos{table-layout:fixed;min-width:620px}
+table.sos .dur{color:var(--muted);font-size:.9em}
+table.sos tr.total td{background:var(--accent-soft)}
 ol.pitfalls>li{margin:0 0 14px}
 .tpl{background:var(--code);border:1px solid var(--line);border-radius:12px;margin:14px 0}
 .tpl header{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);font-weight:600;font-size:.92rem}
@@ -436,15 +439,16 @@ Application number: [Ecctis no.]</pre>
   <p>Anna University doesn't start working on an SOS application until it is <strong>paid</strong>. Submitting the form alone does nothing, so pay as soon as you submit. You can follow the status on your SOS dashboard after logging in.</p>
 </div>
 <div class="tablewrap">
-<table>
+<table class="sos">
+  <colgroup><col style="width:22%"><col style="width:34%"><col style="width:22%"><col style="width:22%"></colgroup>
   <thead><tr><th>SOS status</th><th>What it means</th><th>My MoI (2026)</th><th>My transcript (2026)</th></tr></thead>
   <tbody>
-    <tr><td>Paid, documents under review</td><td>Your uploads are being checked. A rejected document shows as <em>Rejected</em> with a reason; re-upload it (<a href="#self-attest">mine was</a>).</td><td class="num">Paid 23 Sep, first review 29 Sep: degree certificate rejected, re-uploaded</td><td class="num">Paid 29 Oct</td></tr>
-    <tr><td><strong>Verified</strong></td><td>Documents accepted; the certificate moves to the print queue.</td><td class="num">6 Oct (~2 weeks after payment)</td><td class="num">by 16 Nov (~2&frac12; weeks, over Diwali)</td></tr>
-    <tr><td><strong>Transcript Print Under Processing</strong></td><td>Transcripts only. Usually the slowest stage.</td><td>&ndash;</td><td class="num">16 &ndash; 23 Nov (~1 week)</td></tr>
-    <tr><td><strong>Despatch Section Process</strong></td><td>Printed; being prepared for posting.</td><td class="num">6 Oct; letter dated 15 Oct</td><td>Handed to my representative at the CoE on 24 Nov (<a href="#two-copies">see section 7</a>)</td></tr>
-    <tr><td><strong>Completed</strong></td><td>Posted, with an India Post tracking number on the dashboard.</td><td class="num">Posted 16 Oct, delivered 20 Oct</td><td class="num">Copy 2 posted as applied</td></tr>
-    <tr><td><strong>Total</strong></td><td></td><td class="num"><strong>~4 weeks</strong></td><td class="num"><strong>~4 weeks</strong></td></tr>
+    <tr><td><strong>Paid, under review</strong></td><td>Your uploads are being checked. A rejected document shows as <em>Rejected</em> with a reason; re-upload it (<a href="#self-attest">mine was</a>).</td><td>Paid 23 Sep<br>First review 29 Sep: degree certificate rejected, re-uploaded</td><td>Paid 29 Oct</td></tr>
+    <tr><td><strong>Verified</strong></td><td>Documents accepted; the certificate moves to the print queue.</td><td>6 Oct<br><span class="dur">~2 weeks after payment</span></td><td>By 16 Nov<br><span class="dur">~2&frac12; weeks, over Diwali</span></td></tr>
+    <tr><td><strong>Transcript Print Under Processing</strong></td><td>Transcripts only. Usually the slowest stage.</td><td>&ndash;</td><td>16 &ndash; 23 Nov<br><span class="dur">~1 week</span></td></tr>
+    <tr><td><strong>Despatch Section Process</strong></td><td>Printed; being prepared for posting.</td><td>6 Oct<br>Letter dated 15 Oct</td><td>Copy 1 handed to my representative at the CoE, 24 Nov (<a href="#two-copies">section 7</a>)</td></tr>
+    <tr><td><strong>Completed</strong></td><td>Posted, with an India Post tracking number on the dashboard.</td><td>Posted 16 Oct<br>Delivered 20 Oct</td><td>Copy 2 posted as applied</td></tr>
+    <tr class="total"><td><strong>Total</strong></td><td>Payment to document in hand</td><td><strong>~4 weeks</strong></td><td><strong>~4 weeks</strong></td></tr>
   </tbody>
 </table>
 </div>
